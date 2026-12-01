@@ -1,0 +1,575 @@
+/* 成都文旅宣传页：青绿色、暖橙色与柔和米白构成清新国风。 */
+:root {
+	--green: #008b74;
+	--green-dark: #075d50;
+	--green-pale: #e8f1e9;
+	--orange: #f27c38;
+	--ink: #24352f;
+	--muted: #718079;
+	--paper: #fbf8f0;
+	--white: #fffefa;
+	--serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
+	--sans: "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	margin: 0;
+	background: var(--paper);
+	color: var(--ink);
+	font-family: var(--sans);
+	line-height: 1.7;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+img {
+	display: block;
+	max-width: 100%;
+}
+
+.container {
+	width: min(1120px, calc(100% - 48px));
+	margin: 0 auto;
+}
+
+/* 导航：主轴两端对齐，侧轴居中；菜单自身也沿主轴水平排列。 */
+.site-header {
+	position: relative;
+	z-index: 2;
+	background: var(--white);
+	box-shadow: 0 2px 18px rgb(30 67 55 / 7%);
+}
+
+.nav {
+	display: flex; /* Flex主轴为水平方向 */
+	justify-content: space-between; /* 主轴：Logo与菜单分列两端 */
+	align-items: center; /* 侧轴：垂直居中 */
+	min-height: 78px;
+	gap: 24px; /* Flex项目之间的间隔 */
+}
+
+.brand {
+	display: flex; /* Logo图章与文字沿主轴并排 */
+	align-items: center; /* 侧轴：图章与文字垂直居中 */
+	gap: 11px; /* Flex项目之间的间隔 */
+	color: var(--green-dark);
+	font-family: var(--serif);
+	font-size: 19px;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+.brand-mark {
+	display: flex; /* Flex居中显示品牌印章 */
+	align-items: center; /* 侧轴居中 */
+	justify-content: center; /* 主轴居中 */
+	width: 42px;
+	height: 42px;
+	border: 1px solid var(--green);
+	border-radius: 50%;
+	color: var(--green);
+	font-size: 20px;
+}
+
+.brand small {
+	display: block;
+	margin-top: 4px;
+	color: var(--muted);
+	font-family: var(--sans);
+	font-size: 9px;
+	font-weight: 500;
+	letter-spacing: 0.13em;
+}
+
+.nav-links {
+	display: flex; /* 菜单项目沿主轴水平排列 */
+	align-items: center; /* 侧轴：菜单文字垂直居中 */
+	justify-content: flex-end; /* 主轴：菜单靠右 */
+	flex-wrap: wrap; /* 空间不足时允许菜单项目换行 */
+	gap: 30px; /* Flex菜单项目间距 */
+	color: #4a5d55;
+	font-size: 14px;
+}
+
+.nav-links a {
+	transition: color 180ms ease;
+}
+
+.nav-links a:hover {
+	color: var(--orange);
+}
+
+/* Banner：背景图铺满区域，文案盒子用Flex双轴居中。 */
+.hero {
+	position: relative;
+	display: flex; /* Flex容器让首屏内容沿主轴排列 */
+	align-items: center; /* 侧轴：文案垂直居中 */
+	justify-content: center; /* 主轴：文案水平居中 */
+	min-height: min(680px, 78vw);
+	min-height: min(680px, 78vh);
+	overflow: hidden;
+	background: var(--green-dark);
+	color: var(--white);
+	text-align: center;
+}
+
+.hero-video,
+.hero-shade {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+
+.hero-video {
+	object-fit: cover;
+}
+
+.hero-shade {
+	background: linear-gradient(180deg, rgb(9 51 42 / 30%), rgb(9 51 42 / 65%));
+}
+
+.hero-content {
+	position: relative;
+	z-index: 1;
+	display: flex; /* 文案内部沿主轴纵向排列 */
+	align-items: center; /* 侧轴：文案元素水平居中 */
+	flex-direction: column; /* 主轴转为纵向，便于标题、介绍、按钮堆叠 */
+	padding: 72px 24px;
+}
+
+.hero-kicker,
+.eyebrow {
+	margin: 0;
+	color: var(--orange);
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.18em;
+}
+
+.hero-kicker {
+	color: #ffbf83;
+}
+
+.hero h1 {
+	margin: 16px 0 10px;
+	font-family: var(--serif);
+	font-size: clamp(58px, 10vw, 104px);
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	line-height: 1.2;
+	text-shadow: 0 4px 24px rgb(0 0 0 / 18%);
+}
+
+.hero-copy {
+	margin: 0 0 28px;
+	font-family: var(--serif);
+	font-size: clamp(16px, 2.4vw, 21px);
+	line-height: 2;
+}
+
+.button {
+	display: inline-flex; /* 按钮文字与箭头沿主轴并排 */
+	align-items: center; /* 侧轴：按钮内容垂直居中 */
+	justify-content: center; /* 主轴：按钮内容水平居中 */
+	gap: 18px; /* Flex按钮内容间距 */
+	min-height: 48px;
+	padding: 0 23px;
+	border-radius: 3px;
+	font-size: 14px;
+	font-weight: 700;
+	transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.button:hover {
+	transform: translateY(-2px);
+}
+
+.button-light {
+	background: var(--white);
+	color: var(--green-dark);
+}
+
+.button-light:hover {
+	background: #fff1de;
+}
+
+.hero-caption {
+	position: absolute;
+	right: max(24px, calc((100% - 1120px) / 2));
+	bottom: 24px;
+	z-index: 1;
+	color: rgb(255 255 255 / 78%);
+	font-size: 12px;
+	letter-spacing: 0.12em;
+}
+
+/* 内容区通用标题 */
+.section {
+	padding: 88px 0 96px;
+}
+
+.section-heading {
+	margin: 0 auto 38px;
+	text-align: center;
+}
+
+.section-heading h2,
+.city-note h2 {
+	margin: 10px 0 8px;
+	font-family: var(--serif);
+	font-size: clamp(28px, 4vw, 38px);
+	font-weight: 600;
+	line-height: 1.45;
+}
+
+.section-intro {
+	margin: 0;
+	color: var(--muted);
+	font-size: 14px;
+}
+
+.attractions {
+	background: var(--paper);
+}
+
+/* 卡片列表：主轴水平排列、空间不足自动换行，卡片固定基准宽度。 */
+.card-list {
+	display: flex; /* 卡片沿主轴水平排列 */
+	flex-flow: row wrap; /* 主轴横向，空间不足时换行 */
+	justify-content: center; /* 主轴：每行卡片居中 */
+	align-items: stretch; /* 侧轴：同一行卡片拉伸至一致高度 */
+	gap: 24px; /* 卡片之间的横向与纵向间距 */
+}
+
+.place-card,
+.food-card {
+	display: flex; /* 卡片内部使用Flex纵向组织图片和文字 */
+	flex: 0 0 240px; /* Flex简写：不放大、不缩小，基准宽度240px */
+	flex-direction: column; /* 主轴转为纵向 */
+	overflow: hidden;
+	border: 1px solid rgb(20 78 62 / 8%);
+	border-radius: 8px;
+	background: var(--white);
+	box-shadow: 0 8px 26px rgb(37 72 56 / 6%);
+	transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.place-card:hover,
+.food-card:hover {
+	transform: translateY(-5px);
+	box-shadow: 0 16px 34px rgb(37 72 56 / 13%);
+}
+
+.place-card > img,
+.food-card > img {
+	width: 100%;
+	height: 176px;
+	object-fit: cover;
+	background: var(--green-pale);
+}
+
+.card-copy {
+	display: flex; /* 卡片文字内部沿主轴纵向排列 */
+	align-items: flex-start; /* 侧轴：文字内容左对齐 */
+	flex: 1 1 auto; /* Flex简写：允许文字区填满卡片剩余高度 */
+	flex-direction: column; /* 主轴转为纵向，标签、标题、描述依次排列 */
+	padding: 20px 20px 22px;
+}
+
+.card-tag {
+	display: inline-flex; /* 标签文字放在Flex行内容器中 */
+	align-items: center; /* 侧轴：标签文字垂直居中 */
+	min-height: 25px;
+	padding: 2px 10px;
+	border-radius: 20px;
+	background: var(--green-pale);
+	color: var(--green-dark);
+	font-size: 11px;
+}
+
+.card-copy h3 {
+	margin: 11px 0 6px;
+	font-family: var(--serif);
+	font-size: 21px;
+	font-weight: 600;
+}
+
+.card-copy p {
+	margin: 0;
+	color: var(--muted);
+	font-size: 13px;
+	line-height: 1.9;
+}
+
+.place-card .card-copy > a {
+	display: inline-flex; /* 卡片链接文字与箭头并排 */
+	align-items: center; /* 侧轴居中 */
+	gap: 8px; /* Flex链接文字与箭头间距 */
+	margin-top: auto;
+	padding-top: 17px;
+	color: var(--green);
+	font-size: 12px;
+	font-weight: 700;
+}
+
+.place-card .card-copy > a span {
+	color: var(--orange);
+}
+
+/* 美食区用暖色点缀，与景点卡片保持一致的Flex排版。 */
+.food {
+	background: #f2eee3;
+}
+
+.food .card-tag {
+	background: #fff0e4;
+	color: #a64e25;
+}
+
+/* 城市寄语：Flex双轴居中，文案纵向堆叠。 */
+.city-note {
+	display: flex; /* 寄语区域使用Flex容器 */
+	align-items: center; /* 侧轴：内容垂直居中 */
+	justify-content: center; /* 主轴：内容水平居中 */
+	padding: 78px 24px;
+	background: var(--green-pale);
+	text-align: center;
+}
+
+.city-note-inner {
+	display: flex; /* 寄语内容纵向排列 */
+	align-items: center; /* 侧轴：文字和按钮水平居中 */
+	flex-direction: column; /* 主轴转为纵向 */
+}
+
+.city-note h2 {
+	color: var(--green-dark);
+}
+
+.city-note-inner > p:not(.eyebrow) {
+	margin: 0 0 24px;
+	color: var(--muted);
+	font-size: 14px;
+}
+
+/* 音乐播放器：封面符号与曲目信息沿主轴排列并垂直居中。 */
+.music-player {
+	display: flex; /* 播放器内容沿主轴水平排列 */
+	align-items: center; /* 侧轴：图标与曲目信息垂直居中 */
+	gap: 16px; /* Flex项目间距 */
+	width: min(440px, 100%);
+	margin: 0 0 24px;
+	padding: 15px 18px;
+	border: 1px solid rgb(0 139 116 / 15%);
+	border-radius: 8px;
+	background: rgb(255 254 250 / 85%);
+	text-align: left;
+}
+
+.music-icon {
+	display: flex; /* 使用Flex居中呈现音乐符号 */
+	align-items: center; /* 侧轴居中 */
+	justify-content: center; /* 主轴居中 */
+	flex: 0 0 42px; /* Flex简写：音乐符号区域保持固定宽度 */
+	width: 42px;
+	height: 42px;
+	border-radius: 50%;
+	background: var(--green);
+	color: var(--white);
+	font-size: 22px;
+}
+
+.music-info {
+	display: flex; /* 曲目信息纵向排列 */
+	flex: 1 1 auto; /* Flex简写：填满播放器剩余宽度 */
+	flex-direction: column; /* 主轴转为纵向 */
+	min-width: 0;
+}
+
+.music-info strong {
+	color: var(--green-dark);
+	font-size: 13px;
+}
+
+.music-info > span {
+	color: var(--muted);
+	font-size: 11px;
+}
+
+.music-info audio {
+	display: block;
+	width: 100%;
+	height: 34px;
+	margin-top: 6px;
+}
+
+.button-green {
+	background: var(--green);
+	color: var(--white);
+}
+
+.button-green:hover {
+	background: var(--green-dark);
+}
+
+/* 页脚：三栏Flex平分可用空间，并在侧轴垂直居中。 */
+.site-footer {
+	padding: 42px 0 16px;
+	background: #173c34;
+	color: #f7f4e9;
+}
+
+.footer-inner {
+	display: flex; /* 三栏沿主轴水平排列 */
+	align-items: center; /* 侧轴：页脚栏目垂直居中 */
+	justify-content: space-between; /* 主轴：栏目均匀分布 */
+	gap: 24px; /* Flex页脚栏目间距 */
+}
+
+.footer-column {
+	flex: 1 1 0; /* Flex简写：三栏按相同比例平分可用空间 */
+	padding: 4px 16px;
+	text-align: center;
+}
+
+.footer-column + .footer-column {
+	border-left: 1px solid rgb(255 255 255 / 18%);
+}
+
+.footer-column h2 {
+	margin: 0 0 9px;
+	color: #ffc18e;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.footer-column p {
+	margin: 0;
+	color: rgb(255 255 255 / 75%);
+	font-size: 12px;
+	line-height: 1.9;
+}
+
+.copyright {
+	margin: 32px 24px 0;
+	padding-top: 14px;
+	border-top: 1px solid rgb(255 255 255 / 14%);
+	color: rgb(255 255 255 / 58%);
+	font-size: 11px;
+	text-align: center;
+}
+
+/* 小屏适配：菜单收紧，卡片宽度随容器调整，页脚改为纵向排列。 */
+@media (max-width: 640px) {
+	.container {
+		width: min(100% - 32px, 480px);
+	}
+
+	.nav {
+		min-height: 70px;
+		gap: 14px; /* Flex导航内容间距 */
+	}
+
+	.nav-links {
+		justify-content: flex-end; /* 主轴：窄屏菜单仍靠右 */
+		gap: 12px; /* Flex菜单项目间距 */
+		font-size: 12px;
+	}
+
+	.brand {
+		gap: 7px; /* Flex品牌内容间距 */
+		font-size: 16px;
+	}
+
+	.brand-mark {
+		width: 36px;
+		height: 36px;
+		font-size: 17px;
+	}
+
+	.brand small {
+		font-size: 8px;
+	}
+
+	.hero {
+		min-height: 540px;
+		min-height: 78svh;
+	}
+
+	.section {
+		padding: 64px 0 72px;
+	}
+
+	.section-heading {
+		margin-bottom: 28px;
+	}
+
+	.section-intro {
+		max-width: 340px;
+		margin: 0 auto;
+	}
+
+	.card-list {
+		gap: 16px; /* 窄屏下缩小卡片间距 */
+	}
+
+	.place-card,
+	.food-card {
+		flex: 1 1 100%; /* Flex简写：小屏单列并填满可用宽度 */
+	}
+
+	.place-card > img,
+	.food-card > img {
+		height: 200px;
+	}
+
+	.footer-inner {
+		align-items: stretch; /* 侧轴：纵向排列时栏目占满宽度 */
+		flex-direction: column; /* 小屏主轴转为纵向，改为单列 */
+		gap: 0; /* 移除纵向Flex栏目间距 */
+	}
+
+	.footer-column {
+		flex: 1 1 auto; /* Flex简写：纵向页脚栏目按内容自然排布 */
+		padding: 17px 0;
+	}
+
+	.footer-column + .footer-column {
+		border-top: 1px solid rgb(255 255 255 / 18%);
+		border-left: 0;
+	}
+}
+
+@media (max-width: 380px) {
+	.nav {
+		align-items: flex-start; /* 侧轴：窄屏导航顶部对齐，避免文字挤压 */
+		flex-direction: column; /* 主轴转为纵向，Logo与菜单分行 */
+		gap: 10px; /* 纵向Flex导航内容间距 */
+		padding-top: 14px;
+		padding-bottom: 14px;
+	}
+
+	.nav-links {
+		justify-content: flex-start; /* 主轴：窄屏菜单从左侧排列 */
+		gap: 18px; /* Flex菜单项目间距 */
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	* {
+		scroll-behavior: auto !important;
+		transition-duration: 0.01ms !important;
+	}
+}
