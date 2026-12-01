@@ -1,359 +1,310 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f5f7fb">
-<meta name="description" content="计算机应用技术专业个人职业规划整理：自我认知、环境分析、目标定位、实际行动、评估调整。">
-<title>计算机应用技术 · 职业规划（个人版）</title>
-<style>
-  :root{
-    --ink:#16202b;
-    --ink-2:#42505f;
-    --ink-3:#76828f;
-    --line:#e3e8f0;
-    --bg:#f5f7fb;
-    --card:#ffffff;
-    --blue:#2b5fd9;
-    --blue-soft:#eaf0fe;
-    --radius:16px;
-  }
-  *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;}
-  body{
-    background:var(--bg);
-    color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-    line-height:1.75;
-    -webkit-font-smoothing:antialiased;
-  }
-  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 56px;}
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#171a18">
+	<meta name="description" content="用自己的节奏，发现成都。街巷、茶馆、夜色与一份聪明的城市漫游路线。">
+	<title>成都漫游 · 城市有自己的节奏</title>
+	<style>
+		@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700;900&display=swap');
 
-  /* ---------- 封面 ---------- */
-  .hero{
-    background:linear-gradient(160deg,#ffffff 0%,#f2f6ff 100%);
-    border:1px solid var(--line);
-    border-radius:22px;
-    padding:26px 22px 24px;
-    box-shadow:0 1px 2px rgba(22,32,43,.04);
-  }
-  .kicker{
-    display:inline-block;
-    font-size:12px;letter-spacing:.12em;
-    color:var(--blue);
-    background:var(--blue-soft);
-    border-radius:999px;
-    padding:4px 12px;
-    margin-bottom:14px;
-  }
-  .hero h1{
-    font-size:26px;line-height:1.35;margin:0 0 8px;
-    letter-spacing:-.01em;
-  }
-  .hero h1 small{display:block;font-size:14px;font-weight:400;color:var(--ink-3);letter-spacing:.02em;margin-top:6px;}
-  .hero p{margin:10px 0 0;color:var(--ink-2);font-size:14.5px;}
-  .meta{
-    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:8px 14px;margin-top:18px;padding-top:16px;border-top:1px dashed var(--line);
-    font-size:13px;color:var(--ink-2);
-  }
-  .meta b{color:var(--ink);font-weight:600;}
-  .meta .fill{color:var(--ink-3);border-bottom:1px solid var(--line);display:inline-block;min-width:74px;}
-  .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;}
-  .tag{font-size:12.5px;color:var(--ink-2);background:#f0f3f9;border:1px solid var(--line);border-radius:999px;padding:3px 10px;}
+		:root {
+			color-scheme: light;
+			--ink: #171a18;
+			--paper: #f3f1e9;
+			--paper-dark: #e8e5dc;
+			--muted: #77786f;
+			--orange: #e45132;
+			--green: #b6d676;
+			--line: rgba(23, 26, 24, .16);
+			--serif: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+			--sans: 'DM Sans', 'Microsoft YaHei', sans-serif;
+		}
 
-  /* ---------- 步骤条 ---------- */
-  .steps{
-    display:flex;gap:6px;margin:18px 0 22px;overflow-x:auto;
-    -webkit-overflow-scrolling:touch;padding-bottom:4px;
-  }
-  .step{
-    flex:0 0 auto;font-size:12.5px;color:var(--ink-3);
-    border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;white-space:nowrap;
-  }
-  .step b{color:var(--blue);font-weight:600;margin-right:4px;}
+		*, *::before, *::after { box-sizing: border-box; }
+		html { scroll-behavior: smooth; }
+		body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); }
+		button, input { font: inherit; }
+		button { color: inherit; }
+		a { color: inherit; text-decoration: none; }
 
-  /* ---------- 卡片区块 ---------- */
-  section{
-    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    padding:20px 18px;margin-bottom:14px;
-    box-shadow:0 1px 2px rgba(22,32,43,.03);
-  }
-  .s-head{display:flex;align-items:baseline;gap:10px;margin-bottom:12px;}
-  .s-num{
-    font-size:15px;font-weight:700;color:#fff;background:var(--blue);
-    width:28px;height:28px;line-height:28px;text-align:center;border-radius:9px;flex:0 0 auto;
-    font-variant-numeric:tabular-nums;
-  }
-  .s-title{font-size:18px;font-weight:700;margin:0;letter-spacing:.01em;}
-  .s-sub{font-size:12px;color:var(--ink-3);letter-spacing:.08em;text-transform:uppercase;margin-left:auto;}
-  h3{font-size:14.5px;margin:16px 0 6px;color:var(--ink);}
-  h3:first-of-type{margin-top:4px;}
-  p{margin:6px 0;font-size:14.5px;color:var(--ink-2);}
-  ul{margin:6px 0;padding-left:20px;}
-  li{font-size:14.5px;color:var(--ink-2);margin:5px 0;}
-  li::marker{color:#b8c4d6;}
-  .hl{color:var(--ink);font-weight:600;}
-  .note{
-    font-size:13px;color:var(--ink-3);background:#fafbfe;border-left:3px solid #dfe6f3;
-    border-radius:0 10px 10px 0;padding:10px 12px;margin-top:14px;
-  }
+		.hero {
+			position: relative;
+			min-height: min(820px, 100svh);
+			min-height: min(820px, 100vh);
+			overflow: hidden;
+			isolation: isolate;
+			color: #fff;
+			background: #222820;
+		}
+		.hero-video, .hero-shade { position: absolute; inset: 0; width: 100%; height: 100%; }
+		.hero-video { z-index: -2; object-fit: cover; object-position: center 54%; }
+		.hero-shade {
+			z-index: -1;
+			background: linear-gradient(90deg, rgba(13, 17, 15, .76) 0%, rgba(13, 17, 15, .45) 49%, rgba(13, 17, 15, .08) 100%),
+				linear-gradient(0deg, rgba(13, 17, 15, .74), transparent 33%, rgba(13, 17, 15, .26));
+		}
+		.nav {
+			width: min(1440px, 100%);
+			margin: 0 auto;
+			padding: 27px 6.1%;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			border-bottom: 1px solid rgba(255,255,255,.25);
+		}
+		.brand { display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 700; letter-spacing: 0; }
+		.brand-mark { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.75); border-radius: 50%; color: var(--green); font-family: var(--serif); }
+		.nav-links { display: flex; gap: 35px; align-items: center; font-size: 13px; color: rgba(255,255,255,.8); }
+		.nav-links a:hover { color: var(--green); }
+		.nav-note { font-size: 12px; color: var(--green); }
+		.hero-inner { width: min(1440px, 100%); min-height: 650px; margin: auto; padding: 98px 9% 76px; display: flex; flex-direction: column; justify-content: center; position: relative; }
+		.eyebrow { display: flex; align-items: center; gap: 12px; color: var(--green); font-size: 12px; letter-spacing: .12em; }
+		.eyebrow::before { content: ''; width: 32px; height: 1px; background: currentColor; }
+		h1 { margin: 23px 0 15px; font: 600 clamp(76px, 11vw, 150px)/1 var(--serif); letter-spacing: 0; }
+		.hero-subtitle { margin: 0; max-width: 430px; font: 400 clamp(18px, 2.2vw, 25px)/1.8 var(--serif); color: rgba(255,255,255,.9); }
+		.hero-bottom { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-top: 66px; }
+		.hero-intro { max-width: 350px; margin: 0; color: rgba(255,255,255,.7); font-size: 13px; line-height: 1.9; }
+		.explore-button { display: inline-flex; gap: 25px; align-items: center; padding: 15px 19px; background: var(--green); color: var(--ink); font-size: 13px; font-weight: 700; transition: background .2s, transform .2s; }
+		.explore-button:hover { background: #d3eba1; transform: translateY(-2px); }
+		.explore-button span { font-size: 18px; }
+		.video-label { position: absolute; right: 6.1%; bottom: 44px; color: rgba(255,255,255,.72); font-size: 11px; writing-mode: vertical-rl; }
 
-  /* ---------- SWOT ---------- */
-  .swot{display:grid;grid-template-columns:1fr;gap:10px;margin-top:6px;}
-  .swot div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fbfcfe;}
-  .swot h4{margin:0 0 4px;font-size:13px;letter-spacing:.02em;}
-  .swot h4 span{color:var(--ink-3);font-weight:500;letter-spacing:.08em;font-size:11.5px;margin-left:6px;}
-  .swot p{margin:0;font-size:14px;}
-  .s-s{border-left:3px solid #2b5fd9;}
-  .w-w{border-left:3px solid #d98a2b;}
-  .o-o{border-left:3px solid #2f9e6a;}
-  .t-t{border-left:3px solid #c4553f;}
+		.ticker { display: flex; overflow: hidden; white-space: nowrap; background: var(--orange); color: #fff; }
+		.ticker-track { min-width: max-content; padding: 13px 0; font-size: 12px; letter-spacing: .13em; animation: drift 32s linear infinite; }
+		.ticker-track span { padding: 0 26px; }
+		@keyframes drift { to { transform: translateX(-50%); } }
 
-  /* ---------- 阶梯 ---------- */
-  .ladder{position:relative;margin-top:8px;padding-left:22px;}
-  .ladder::before{
-    content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;
-    background:linear-gradient(#c9d8f7,#e6ebf5);border-radius:2px;
-  }
-  .stage{position:relative;margin:0 0 16px;}
-  .stage:last-child{margin-bottom:0;}
-  .stage::before{
-    content:"";position:absolute;left:-22px;top:8px;width:10px;height:10px;border-radius:50%;
-    background:#fff;border:2px solid var(--blue);
-  }
-  .stage h4{margin:0 0 4px;font-size:15px;}
-  .stage h4 em{font-style:normal;color:var(--ink-3);font-weight:400;font-size:12.5px;margin-left:8px;}
-  .stage ul{margin:2px 0 0;}
+		.discover { padding: 96px 7% 104px; background: var(--paper); }
+		.discover-head { max-width: 1200px; margin: 0 auto 43px; display: flex; justify-content: space-between; align-items: end; gap: 24px; }
+		.section-kicker { color: var(--orange); font-size: 11px; font-weight: 700; letter-spacing: .15em; }
+		h2 { margin: 10px 0 0; font: 600 clamp(35px, 5vw, 57px)/1.25 var(--serif); letter-spacing: 0; }
+		.section-note { max-width: 280px; margin: 0 0 5px; color: var(--muted); font-size: 13px; line-height: 1.8; }
 
-  /* ---------- 技能表 ---------- */
-  .skill{margin-top:6px;border-top:1px solid var(--line);}
-  .skill-row{
-    display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);
-    font-size:14px;color:var(--ink-2);
-  }
-  .skill-row span:first-child{flex:1;color:var(--ink);}
-  .lv{font-size:12px;border-radius:999px;padding:2px 9px;white-space:nowrap;}
-  .lv-a{background:#eaf6ef;color:#25794e;}
-  .lv-b{background:#eef3fe;color:#2b5fd9;}
-  .lv-c{background:#fdf3e7;color:#9a6215;}
+		.planner { max-width: 1200px; margin: 0 auto; padding: 25px 0 28px; display: grid; grid-template-columns: minmax(190px, 1fr) auto; gap: 22px 34px; align-items: center; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+		.planner-label { font: 500 17px var(--serif); }
+		.planner-label small { display: block; margin-top: 5px; color: var(--muted); font: 12px var(--sans); }
+		.moods { display: flex; justify-content: end; gap: 8px; flex-wrap: wrap; }
+		.mood { padding: 9px 14px; border: 1px solid var(--line); border-radius: 30px; background: transparent; font-size: 12px; cursor: pointer; transition: .2s; }
+		.mood:hover, .mood.active { border-color: var(--ink); background: var(--ink); color: #fff; }
+		.route-result { grid-column: 1 / -1; display: flex; align-items: center; gap: 9px; color: #56584f; font-size: 12px; line-height: 1.8; }
+		.route-result strong { color: var(--orange); font-weight: 600; }
 
-  footer{
-    margin-top:18px;font-size:12.5px;color:var(--ink-3);line-height:1.8;text-align:center;padding:0 6px;
-  }
-  footer strong{color:var(--ink-2);font-weight:600;}
+		.places { max-width: 1200px; margin: 52px auto 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 28px; }
+		.place { min-width: 0; border-top: 2px solid var(--ink); padding-top: 16px; }
+		.place-top { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 11px; }
+		.place h3 { margin: 24px 0 10px; font: 600 26px var(--serif); }
+		.place p { min-height: 47px; margin: 0; color: #686961; font-size: 12px; line-height: 1.9; }
+		.place-meta { display: flex; justify-content: space-between; margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 11px; }
+		.place-meta span:last-child { color: var(--orange); }
 
-  @media (min-width:620px){
-    .wrap{padding:32px 24px 64px;}
-    .hero{padding:32px 30px 28px;}
-    .hero h1{font-size:31px;}
-    .swot{grid-template-columns:1fr 1fr;}
-    section{padding:24px 24px;}
-    .meta{grid-template-columns:repeat(3,minmax(0,1fr));}
-  }
+		.closing { padding: 62px 7%; background: #dfe5d3; }
+		.closing-inner { max-width: 1200px; margin: auto; display: flex; justify-content: space-between; align-items: center; gap: 25px; }
+		.closing-title { font: 500 clamp(23px, 4vw, 38px)/1.5 var(--serif); }
+		.closing-title span { color: var(--orange); }
+		.closing-side { max-width: 260px; color: #66695e; font-size: 12px; line-height: 1.9; }
 
-  @media print{
-    body{background:#fff;}
-    .wrap{max-width:none;padding:0;}
-    section,.hero{box-shadow:none;break-inside:avoid;}
-    .steps{display:none;}
-  }
-</style>
+		.player { position: fixed; z-index: 5; right: 22px; bottom: 20px; width: min(350px, calc(100vw - 28px)); padding: 13px 15px 12px; border: 1px solid rgba(255,255,255,.12); background: rgba(23,26,24,.96); color: #fff; box-shadow: 0 10px 32px rgba(0,0,0,.2); }
+		.player-top { display: flex; align-items: center; gap: 12px; }
+		.play-button { width: 36px; height: 36px; flex: 0 0 auto; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--green); color: var(--ink); cursor: pointer; }
+		.play-button svg { width: 14px; height: 14px; fill: currentColor; }
+		.track-info { min-width: 0; flex: 1; }
+		.track-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+		.track-caption { margin-top: 4px; color: #aaa99f; font-size: 10px; }
+		.track-time { color: #b5b4aa; font-size: 10px; font-variant-numeric: tabular-nums; }
+		.progress { width: 100%; height: 3px; margin: 11px 0 0; display: block; accent-color: var(--green); cursor: pointer; }
+		.player audio { display: none; }
+		.footer { padding: 21px 7% 96px; display: flex; justify-content: space-between; color: var(--muted); font-size: 10px; }
+
+		@media (min-width: 1441px) { .hero-inner { min-height: 720px; } }
+		@media (max-width: 700px) {
+			.hero { min-height: 760px; min-height: 100svh; }
+			.hero-video { object-position: 58% center; }
+			.hero-shade { background: linear-gradient(90deg, rgba(13,17,15,.68), rgba(13,17,15,.2)), linear-gradient(0deg, rgba(13,17,15,.8), transparent 58%); }
+			.nav { padding: 19px 6%; }
+			.nav-links { gap: 15px; font-size: 11px; }
+			.nav-links a:nth-child(2) { display: none; }
+			.nav-note { display: none; }
+			.hero-inner { min-height: calc(100svh - 70px); justify-content: center; padding: 70px 8% 82px; }
+			h1 { font-size: clamp(75px, 20vw, 112px); }
+			.hero-subtitle { max-width: 300px; }
+			.hero-bottom { align-items: start; flex-direction: column; margin-top: 38px; gap: 21px; }
+			.video-label { right: 5%; bottom: 25px; }
+			.discover { padding: 68px 7% 76px; }
+			.discover-head { align-items: start; flex-direction: column; margin-bottom: 30px; }
+			.planner { grid-template-columns: 1fr; gap: 17px; }
+			.moods { justify-content: start; }
+			.route-result { grid-column: 1; }
+			.places { grid-template-columns: 1fr; gap: 30px; margin-top: 38px; }
+			.place h3 { margin-top: 16px; }
+			.place p { min-height: 0; }
+			.closing-inner { align-items: start; flex-direction: column; }
+			.footer { padding-bottom: 106px; }
+		}
+		@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+	</style>
 </head>
 <body>
-<div class="wrap">
+	<header class="hero" id="top">
+		<video class="hero-video" autoplay muted loop playsinline preload="metadata" aria-label="成都城市风光">
+			<source src="cd1.mp4" type="video/mp4">
+		</video>
+		<div class="hero-shade" aria-hidden="true"></div>
+		<nav class="nav" aria-label="主导航">
+			<a class="brand" href="#top"><span class="brand-mark">蓉</span><span>成都漫游</span></a>
+			<div class="nav-links"><a href="#discover">去哪里</a><a href="#mood-planner">灵感路线</a><span class="nav-note">城市慢一点，刚刚好。</span></div>
+		</nav>
+		<div class="hero-inner">
+			<div class="eyebrow">A CITY THAT KNOWS HOW TO SLOW DOWN</div>
+			<h1>成都</h1>
+			<p class="hero-subtitle">不赶时间，才算<br>真正到过这里。</p>
+			<div class="hero-bottom">
+				<p class="hero-intro">从清晨的一碗热气，到夜色里的一盏灯。<br>沿着自己的心情，去遇见这座城。</p>
+				<a class="explore-button" href="#discover">开始漫游 <span aria-hidden="true">↘</span></a>
+			</div>
+		</div>
+		<div class="video-label">城市影像 · 成都</div>
+	</header>
 
-  <!-- ===== 封面 ===== -->
-  <header class="hero">
-    <span class="kicker">职业规划 · 个人整理版</span>
-    <h1>计算机应用技术
-      <small>把基础打牢，做一名能把功能做出来的技术人</small>
-    </h1>
-    <p>这份规划只写我真实能做到的事：专业课程学扎实、动手做出可运行的小项目、毕业时能胜任初级技术岗位。不夸大、不虚构荣誉。</p>
+	<div class="ticker" aria-hidden="true"><div class="ticker-track"><span>一盏盖碗茶</span>✳<span>一段老街巷</span>✳<span>一场慢生活</span>✳<span>成都，慢慢来</span>✳<span>一盏盖碗茶</span>✳<span>一段老街巷</span>✳<span>一场慢生活</span>✳<span>成都，慢慢来</span>✳</div></div>
 
-    <div class="meta">
-      <div>姓名：<span class="fill">　　　</span></div>
-      <div>专业：<b>计算机应用技术</b></div>
-      <div>年级：<span class="fill">　　　</span></div>
-      <div>院校：<span class="fill">　　　</span></div>
-      <div>指导老师：<span class="fill">　　　</span></div>
-      <div>更新：<span class="fill">2026 年</span></div>
-    </div>
+	<main>
+		<section class="discover" id="discover">
+			<div class="discover-head">
+				<div><div class="section-kicker">FIND YOUR OWN CHENGDU</div><h2>今天，想怎么逛？</h2></div>
+				<p class="section-note">选一种心情，给你一条不绕路的城市灵感。没有标准答案，只有刚刚好的节奏。</p>
+			</div>
 
-    <div class="tags">
-      <span class="tag">MBTI：INFJ（仅作参考）</span>
-      <span class="tag">方向：Web 应用开发 / 技术支持</span>
-      <span class="tag">关键词：基础 · 项目 · 复盘</span>
-    </div>
-  </header>
+			<div class="planner" id="mood-planner">
+				<div class="planner-label">告诉我你的心情<small>AI 灵感路线 · 即时推荐</small></div>
+				<div class="moods" role="group" aria-label="选择漫游心情">
+					<button class="mood active" type="button" data-mood="slow" aria-pressed="true">慢慢喝茶</button>
+					<button class="mood" type="button" data-mood="food" aria-pressed="false">寻味成都</button>
+					<button class="mood" type="button" data-mood="culture" aria-pressed="false">逛逛老街</button>
+					<button class="mood" type="button" data-mood="night" aria-pressed="false">看看夜色</button>
+				</div>
+				<div class="route-result" aria-live="polite"><strong>为你排好：</strong><span id="route-text">人民公园喝盖碗茶 → 宽窄巷子散步 → 奎星楼街吃晚饭</span></div>
+			</div>
 
-  <nav class="steps">
-    <span class="step"><b>01</b>自我认知</span>
-    <span class="step"><b>02</b>环境分析</span>
-    <span class="step"><b>03</b>目标定位</span>
-    <span class="step"><b>04</b>实际行动</span>
-    <span class="step"><b>05</b>评估调整</span>
-  </nav>
+			<div class="places" aria-label="成都漫游推荐地点">
+				<article class="place">
+					<div class="place-top"><span>01 / 慢生活</span><span>约 2 小时</span></div>
+					<h3>人民公园</h3>
+					<p>找一把竹椅坐下，让盖碗茶把时间泡得松一点。</p>
+					<div class="place-meta"><span>青羊区 · 公园路</span><span>适合发呆 ↗</span></div>
+				</article>
+				<article class="place">
+					<div class="place-top"><span>02 / 老成都</span><span>约 1.5 小时</span></div>
+					<h3>宽窄巷子</h3>
+					<p>青砖、院墙和老成都的日常，在巷子深处慢慢展开。</p>
+					<div class="place-meta"><span>青羊区 · 长顺街</span><span>适合散步 ↗</span></div>
+				</article>
+				<article class="place">
+					<div class="place-top"><span>03 / 巷子味道</span><span>约 1 小时</span></div>
+					<h3>奎星楼街</h3>
+					<p>傍晚沿街走走，挑一家冒着香气的小店收尾今天。</p>
+					<div class="place-meta"><span>青羊区 · 奎星楼街</span><span>适合觅食 ↗</span></div>
+				</article>
+			</div>
+		</section>
 
-  <!-- ===== 01 自我认知 ===== -->
-  <section>
-    <div class="s-head">
-      <div class="s-num">01</div>
-      <h2 class="s-title">自我认知</h2>
-      <span class="s-sub">Self-awareness</span>
-    </div>
+		<section class="closing">
+			<div class="closing-inner">
+				<div class="closing-title">别急，成都的好，<br><span>要留一点时间。</span></div>
+				<p class="closing-side">戴上耳机，听一首老歌。<br>下一站，就交给今天的心情。</p>
+			</div>
+		</section>
+	</main>
 
-    <h3>性格与做事方式</h3>
-    <p>性格测试结果是 INFJ，我自己的体会是：遇事先想清楚再动手，喜欢把一件事做完整，不太喜欢被临时打断；人多的场合表达会紧张，一对一或者写下来反而说得清楚。测试只是参考，我更看重下面这些实际观察到的特点。</p>
+	<aside class="player" aria-label="成都漫游音乐播放器">
+		<audio id="audio" preload="metadata" src="蔡琴明月几时有.mp3"></audio>
+		<div class="player-top">
+			<button class="play-button" id="play-button" type="button" aria-label="播放音乐" title="播放音乐">
+				<svg id="play-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5a.7.7 0 0 1 1.06-.6l8 5a.7.7 0 0 1 0 1.2l-8 5A.7.7 0 0 1 4 12.5z"/></svg>
+			</button>
+			<div class="track-info"><div class="track-title">蔡琴 · 明月几时有</div><div class="track-caption" id="track-caption">成都漫游 · 背景音乐</div></div>
+			<span class="track-time" id="track-time">0:00</span>
+		</div>
+		<input class="progress" id="progress" type="range" min="0" max="100" value="0" aria-label="音乐播放进度">
+	</aside>
 
-    <h3>我确实有的优势</h3>
-    <ul>
-      <li>能坐得住，遇到报错愿意自己查资料、查文档，不轻易放弃。</li>
-      <li>做事有清单、有步骤，交付前会自己再检查一遍。</li>
-      <li>不排斥写文档和整理笔记，愿意把踩过的坑记下来。</li>
-      <li>接受反馈时不太玻璃心，被指出问题是能改的。</li>
-    </ul>
+	<footer class="footer"><span>成都漫游 · 慢慢走，自有答案。</span><span id="local-time">蓉城时间</span></footer>
 
-    <h3>需要正视的短板</h3>
-    <ul>
-      <li>公开表达和临场提问容易紧张，需要提前准备才能讲清楚。</li>
-      <li>完整做过、能拿得出手的项目还很少，多数停留在课程练习。</li>
-      <li>算法、操作系统、网络这些底层基础不扎实，遇到深层问题容易卡住。</li>
-      <li>英文技术文档读得慢，习惯长期依赖中文教程。</li>
-      <li>容易把时间花在「看教程」上，动手写代码的时间不够。</li>
-    </ul>
+	<script>
+		const audio = document.querySelector('#audio');
+		const playButton = document.querySelector('#play-button');
+		const playIcon = document.querySelector('#play-icon');
+		const trackCaption = document.querySelector('#track-caption');
+		const trackTime = document.querySelector('#track-time');
+		const progress = document.querySelector('#progress');
+		const routeText = document.querySelector('#route-text');
+		const routes = {
+			slow: '人民公园喝盖碗茶 → 宽窄巷子散步 → 奎星楼街吃晚饭',
+			food: '玉林路找家小馆 → 奎星楼街寻味 → 夜里来碗热乎的',
+			culture: '宽窄巷子慢逛 → 人民公园看老成都 → 文殊院听钟声',
+			night: '九眼桥看晚霞 → 合江亭沿河走走 → 兰桂坊感受夜色'
+		};
 
-    <p class="note">一句话总结：我是那种「基础一般、但肯按计划补」的学生。规划的重点不是找捷径，而是把动手量补上去。</p>
-  </section>
+		function formatTime(seconds) {
+			if (!Number.isFinite(seconds)) return '0:00';
+			const minutes = Math.floor(seconds / 60);
+			return `${minutes}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
+		}
 
-  <!-- ===== 02 环境分析 ===== -->
-  <section>
-    <div class="s-head">
-      <div class="s-num">02</div>
-      <h2 class="s-title">环境分析</h2>
-      <span class="s-sub">Environmental analysis</span>
-    </div>
+		playButton.addEventListener('click', async () => {
+			if (audio.paused) {
+				try {
+					await audio.play();
+				} catch {
+					trackCaption.textContent = '无法播放，请确认 MP3 文件可用';
+				}
+			} else {
+				audio.pause();
+			}
+		});
 
-    <div class="swot">
-      <div class="s-s"><h4>优势 <span>S</span></h4><p>专业课程覆盖面广（Web 前后端、数据库、计算机网络、操作系统），方向可以往上走也可以往运维/测试走；校内机房、实验室、免费学习资源都能用上。</p></div>
-      <div class="w-w"><h4>劣势 <span>W</span></h4><p>同专业毕业生数量多，简历容易同质化；学历在部分岗位是硬门槛；我自己项目经验偏少，这是最需要补的一块。</p></div>
-      <div class="o-o"><h4>机会 <span>O</span></h4><p>中小企业的信息化建设、政企外包、系统运维与技术支持岗位长期有需求，且更看重能不能上手干活；AI 编程工具能提高效率，但前提是能看懂代码、能说清方案。</p></div>
-      <div class="t-t"><h4>威胁 <span>T</span></h4><p>只会照着教程做增删改查的岗位在减少；技术更新快，只靠课堂内容容易落后；招聘时普遍要求「有项目 / 有实习」，这是硬条件。</p></div>
-    </div>
+		audio.addEventListener('play', () => {
+			playIcon.innerHTML = '<path d="M3 2.5h3.5v11H3zm6.5 0H13v11H9.5z"/>';
+			playButton.setAttribute('aria-label', '暂停音乐');
+			playButton.title = '暂停音乐';
+			trackCaption.textContent = '正在播放 · 成都漫游';
+		});
+		audio.addEventListener('pause', () => {
+			playIcon.innerHTML = '<path d="M4 2.5a.7.7 0 0 1 1.06-.6l8 5a.7.7 0 0 1 0 1.2l-8 5A.7.7 0 0 1 4 12.5z"/>';
+			playButton.setAttribute('aria-label', '播放音乐');
+			playButton.title = '播放音乐';
+			if (audio.currentTime > 0) trackCaption.textContent = '成都漫游 · 背景音乐';
+		});
+		audio.addEventListener('loadedmetadata', () => { progress.max = String(audio.duration || 100); });
+		audio.addEventListener('timeupdate', () => {
+			progress.value = String(audio.currentTime);
+			trackTime.textContent = `${formatTime(audio.currentTime)} / ${formatTime(audio.duration)}`;
+		});
+		audio.addEventListener('error', () => { trackCaption.textContent = '音频暂不可用，请检查同目录 MP3 文件'; });
+		progress.addEventListener('input', () => {
+			if (Number.isFinite(audio.duration)) audio.currentTime = Number(progress.value);
+		});
 
-    <h3>行业里我观察到的三条事实</h3>
-    <ul>
-      <li>招聘 JD 里反复出现的是：一门主语言、数据库、Git、能独立完成一个完整功能。</li>
-      <li>证书能加分，但基本不能替代项目经历和面试表现。</li>
-      <li>沟通与排障表达能力，在技术支持、实施、运维类岗位上权重很高。</li>
-    </ul>
-  </section>
+		document.querySelectorAll('.mood').forEach(button => {
+			button.addEventListener('click', () => {
+				document.querySelectorAll('.mood').forEach(item => {
+					const selected = item === button;
+					item.classList.toggle('active', selected);
+					item.setAttribute('aria-pressed', String(selected));
+				});
+				routeText.textContent = routes[button.dataset.mood];
+			});
+		});
 
-  <!-- ===== 03 目标定位 ===== -->
-  <section>
-    <div class="s-head">
-      <div class="s-num">03</div>
-      <h2 class="s-title">目标定位</h2>
-      <span class="s-sub">Target positioning</span>
-    </div>
-
-    <h3>总体方向</h3>
-    <p>以 Web 应用开发为主方向，同时保留运维 / 测试 / 技术支持作为可行路径。判断标准很朴素：<span class="hl">能独立做出一个能跑起来的东西，并能讲清它为什么这么写。</span></p>
-
-    <h3>分阶段目标</h3>
-    <ul>
-      <li><span class="hl">短期（一学年内）</span>：选定一门主语言（Java 或 Python），把语法、数据库、Git 用熟；独立完成一个能部署的个人小项目。</li>
-      <li><span class="hl">中期（到毕业）</span>：有一段真实的实习或项目经历；能胜任初级开发 / 技术支持 / 运维助理类岗位的面试要求。</li>
-      <li><span class="hl">长期（3–5 年）</span>：在一个方向上能独立负责模块，具备对接需求、定位问题、写清文档的能力。</li>
-      <li><span class="hl">备选路径</span>：如果开发岗竞争过于激烈，先进入技术支持 / 实施 / 测试岗位积累真实项目，再向内转，不硬等一个方向。</li>
-    </ul>
-
-    <p class="note">关于薪资：不同城市、不同企业差异很大，我不在这里写具体数字。判断依据以当地招聘网站的 JD 原文为准，避免自我误导。</p>
-  </section>
-
-  <!-- ===== 04 实际行动 ===== -->
-  <section>
-    <div class="s-head">
-      <div class="s-num">04</div>
-      <h2 class="s-title">实际行动</h2>
-      <span class="s-sub">Practical action</span>
-    </div>
-    <p>构建阶梯式成长体系，稳步推进，每个阶段只要求「能拿出来的成果」，不追求一次到位。</p>
-
-    <div class="ladder">
-      <div class="stage">
-        <h4>大一 · 打基础 <em>熟悉工具，把课上练习自己敲一遍</em></h4>
-        <ul>
-          <li>把 C / Java 基础语法、HTML+CSS、计算机基础、计算机网络学明白，专业课不挂科。</li>
-          <li>练习量优先：课堂代码课后自己重敲一遍，不做纯抄写。</li>
-          <li>学会命令行、Git 基本操作（提交、分支、克隆），养成写注释的习惯。</li>
-          <li>产出：2 个静态页面 + 一份持续更新的课程笔记。</li>
-        </ul>
-      </div>
-      <div class="stage">
-        <h4>大二 · 练项目 <em>从「会写语法」到「能做出完整功能」</em></h4>
-        <ul>
-          <li>学 MySQL + 一门后端框架（Spring Boot 或 Flask/Django），前端补一个基础框架。</li>
-          <li>独立完成 1 个完整项目：有登录、有数据库、有增删改查，能部署到服务器或云主机上打开。</li>
-          <li>项目要写 README：做了什么、用了什么、遇到什么问题怎么解决的。</li>
-          <li>尝试参加一次校内比赛或课程设计，用比赛逼自己交付。</li>
-          <li>产出：1 个可在线访问的项目 + 代码仓库 + 技术笔记若干。</li>
-        </ul>
-      </div>
-      <div class="stage">
-        <h4>大三 · 实战与求职 <em>把项目讲清楚，把简历做扎实</em></h4>
-        <ul>
-          <li>找一段实习：开发、测试、运维、技术支持都可以，以「能接触到真实项目」为标准。</li>
-          <li>整理简历与作品集：一个仓库链接 + 一个可打开的 demo + 一段项目说明。</li>
-          <li>按需备考证书（全国计算机等级考试二级、软考初级等），量力而行，不为了凑数。</li>
-          <li>练习讲项目：能说清技术选型、自己负责的部分、一次真实的排错过程。</li>
-          <li>产出：1 段实习经历 + 1 份能自圆其说的简历。</li>
-        </ul>
-      </div>
-    </div>
-
-    <h3>当前技能自评（如实填写，不虚报）</h3>
-    <div class="skill">
-      <div class="skill-row"><span>HTML / CSS</span><span class="lv lv-b">会用</span></div>
-      <div class="skill-row"><span>Java / Python（主语言）</span><span class="lv lv-c">了解，待练熟</span></div>
-      <div class="skill-row"><span>MySQL 数据库</span><span class="lv lv-c">了解，待练熟</span></div>
-      <div class="skill-row"><span>Git 版本管理</span><span class="lv lv-c">了解，需要多练</span></div>
-      <div class="skill-row"><span>Linux 基础命令</span><span class="lv lv-c">了解</span></div>
-      <div class="skill-row"><span>独立完成完整项目</span><span class="lv lv-c">还没做到</span></div>
-    </div>
-    <p class="note">这张表每学期更新一次。写「了解」不丢人，写「精通」却答不上来才丢分。</p>
-  </section>
-
-  <!-- ===== 05 评估调整 ===== -->
-  <section>
-    <div class="s-head">
-      <div class="s-num">05</div>
-      <h2 class="s-title">评估调整</h2>
-      <span class="s-sub">Evaluation &amp; adjustment</span>
-    </div>
-
-    <h3>怎么检查有没有走偏</h3>
-    <ul>
-      <li><span class="hl">每学期末复盘一次</span>：对照技能自评表逐项打分，只写事实，不写感受。</li>
-      <li><span class="hl">四个可量化的指标</span>：完成的项目数、代码提交次数、投递后的面试邀约数、招聘 JD 里我还不满足的条目数。</li>
-      <li><span class="hl">对照 JD 查差距</span>：每学期完整读 10 条目标岗位的招聘要求，把不会的词记下来，作为下学期的学习清单。</li>
-    </ul>
-
-    <h3>调整机制</h3>
-    <ul>
-      <li>连续两个学期在同一方向没有任何可交付成果 → 换方向（例如后端转测试 / 运维），不硬耗。</li>
-      <li>发现某门基础课明显薄弱 → 优先补基础，暂停加新框架。</li>
-      <li>实习或课程中得到的反馈，直接改写本页对应条目，不额外美化。</li>
-    </ul>
-
-    <p class="note">这份规划是会改的。改动的依据只有两条：做出来的东西，和别人的真实反馈。</p>
-  </section>
-
-  <footer>
-    <strong>说明</strong>：本页为个人职业规划整理，内容基于自身学习情况与公开的招聘信息整理，未包含虚构的获奖、项目或实习经历。<br>
-    性格测试结果仅作参考；薪资、行业数据请以官方与招聘平台信息为准。
-  </footer>
-
-</div>
+		const localTime = document.querySelector('#local-time');
+		const updateClock = () => {
+			localTime.textContent = new Intl.DateTimeFormat('zh-CN', {
+				timeZone: 'Asia/Shanghai', hour: '2-digit', minute: '2-digit', hour12: false
+			}).format(new Date()) + ' · 成都';
+		};
+		updateClock();
+		setInterval(updateClock, 60000);
+	</script>
 </body>
 </html>
