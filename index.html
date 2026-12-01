@@ -3,308 +3,169 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="theme-color" content="#171a18">
-	<meta name="description" content="用自己的节奏，发现成都。街巷、茶馆、夜色与一份聪明的城市漫游路线。">
-	<title>成都漫游 · 城市有自己的节奏</title>
-	<style>
-		@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700;900&display=swap');
-
-		:root {
-			color-scheme: light;
-			--ink: #171a18;
-			--paper: #f3f1e9;
-			--paper-dark: #e8e5dc;
-			--muted: #77786f;
-			--orange: #e45132;
-			--green: #b6d676;
-			--line: rgba(23, 26, 24, .16);
-			--serif: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
-			--sans: 'DM Sans', 'Microsoft YaHei', sans-serif;
-		}
-
-		*, *::before, *::after { box-sizing: border-box; }
-		html { scroll-behavior: smooth; }
-		body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); }
-		button, input { font: inherit; }
-		button { color: inherit; }
-		a { color: inherit; text-decoration: none; }
-
-		.hero {
-			position: relative;
-			min-height: min(820px, 100svh);
-			min-height: min(820px, 100vh);
-			overflow: hidden;
-			isolation: isolate;
-			color: #fff;
-			background: #222820;
-		}
-		.hero-video, .hero-shade { position: absolute; inset: 0; width: 100%; height: 100%; }
-		.hero-video { z-index: -2; object-fit: cover; object-position: center 54%; }
-		.hero-shade {
-			z-index: -1;
-			background: linear-gradient(90deg, rgba(13, 17, 15, .76) 0%, rgba(13, 17, 15, .45) 49%, rgba(13, 17, 15, .08) 100%),
-				linear-gradient(0deg, rgba(13, 17, 15, .74), transparent 33%, rgba(13, 17, 15, .26));
-		}
-		.nav {
-			width: min(1440px, 100%);
-			margin: 0 auto;
-			padding: 27px 6.1%;
-			display: flex;
-			justify-content: space-between;
-			align-items: center;
-			border-bottom: 1px solid rgba(255,255,255,.25);
-		}
-		.brand { display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 700; letter-spacing: 0; }
-		.brand-mark { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.75); border-radius: 50%; color: var(--green); font-family: var(--serif); }
-		.nav-links { display: flex; gap: 35px; align-items: center; font-size: 13px; color: rgba(255,255,255,.8); }
-		.nav-links a:hover { color: var(--green); }
-		.nav-note { font-size: 12px; color: var(--green); }
-		.hero-inner { width: min(1440px, 100%); min-height: 650px; margin: auto; padding: 98px 9% 76px; display: flex; flex-direction: column; justify-content: center; position: relative; }
-		.eyebrow { display: flex; align-items: center; gap: 12px; color: var(--green); font-size: 12px; letter-spacing: .12em; }
-		.eyebrow::before { content: ''; width: 32px; height: 1px; background: currentColor; }
-		h1 { margin: 23px 0 15px; font: 600 clamp(76px, 11vw, 150px)/1 var(--serif); letter-spacing: 0; }
-		.hero-subtitle { margin: 0; max-width: 430px; font: 400 clamp(18px, 2.2vw, 25px)/1.8 var(--serif); color: rgba(255,255,255,.9); }
-		.hero-bottom { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-top: 66px; }
-		.hero-intro { max-width: 350px; margin: 0; color: rgba(255,255,255,.7); font-size: 13px; line-height: 1.9; }
-		.explore-button { display: inline-flex; gap: 25px; align-items: center; padding: 15px 19px; background: var(--green); color: var(--ink); font-size: 13px; font-weight: 700; transition: background .2s, transform .2s; }
-		.explore-button:hover { background: #d3eba1; transform: translateY(-2px); }
-		.explore-button span { font-size: 18px; }
-		.video-label { position: absolute; right: 6.1%; bottom: 44px; color: rgba(255,255,255,.72); font-size: 11px; writing-mode: vertical-rl; }
-
-		.ticker { display: flex; overflow: hidden; white-space: nowrap; background: var(--orange); color: #fff; }
-		.ticker-track { min-width: max-content; padding: 13px 0; font-size: 12px; letter-spacing: .13em; animation: drift 32s linear infinite; }
-		.ticker-track span { padding: 0 26px; }
-		@keyframes drift { to { transform: translateX(-50%); } }
-
-		.discover { padding: 96px 7% 104px; background: var(--paper); }
-		.discover-head { max-width: 1200px; margin: 0 auto 43px; display: flex; justify-content: space-between; align-items: end; gap: 24px; }
-		.section-kicker { color: var(--orange); font-size: 11px; font-weight: 700; letter-spacing: .15em; }
-		h2 { margin: 10px 0 0; font: 600 clamp(35px, 5vw, 57px)/1.25 var(--serif); letter-spacing: 0; }
-		.section-note { max-width: 280px; margin: 0 0 5px; color: var(--muted); font-size: 13px; line-height: 1.8; }
-
-		.planner { max-width: 1200px; margin: 0 auto; padding: 25px 0 28px; display: grid; grid-template-columns: minmax(190px, 1fr) auto; gap: 22px 34px; align-items: center; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-		.planner-label { font: 500 17px var(--serif); }
-		.planner-label small { display: block; margin-top: 5px; color: var(--muted); font: 12px var(--sans); }
-		.moods { display: flex; justify-content: end; gap: 8px; flex-wrap: wrap; }
-		.mood { padding: 9px 14px; border: 1px solid var(--line); border-radius: 30px; background: transparent; font-size: 12px; cursor: pointer; transition: .2s; }
-		.mood:hover, .mood.active { border-color: var(--ink); background: var(--ink); color: #fff; }
-		.route-result { grid-column: 1 / -1; display: flex; align-items: center; gap: 9px; color: #56584f; font-size: 12px; line-height: 1.8; }
-		.route-result strong { color: var(--orange); font-weight: 600; }
-
-		.places { max-width: 1200px; margin: 52px auto 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 28px; }
-		.place { min-width: 0; border-top: 2px solid var(--ink); padding-top: 16px; }
-		.place-top { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 11px; }
-		.place h3 { margin: 24px 0 10px; font: 600 26px var(--serif); }
-		.place p { min-height: 47px; margin: 0; color: #686961; font-size: 12px; line-height: 1.9; }
-		.place-meta { display: flex; justify-content: space-between; margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 11px; }
-		.place-meta span:last-child { color: var(--orange); }
-
-		.closing { padding: 62px 7%; background: #dfe5d3; }
-		.closing-inner { max-width: 1200px; margin: auto; display: flex; justify-content: space-between; align-items: center; gap: 25px; }
-		.closing-title { font: 500 clamp(23px, 4vw, 38px)/1.5 var(--serif); }
-		.closing-title span { color: var(--orange); }
-		.closing-side { max-width: 260px; color: #66695e; font-size: 12px; line-height: 1.9; }
-
-		.player { position: fixed; z-index: 5; right: 22px; bottom: 20px; width: min(350px, calc(100vw - 28px)); padding: 13px 15px 12px; border: 1px solid rgba(255,255,255,.12); background: rgba(23,26,24,.96); color: #fff; box-shadow: 0 10px 32px rgba(0,0,0,.2); }
-		.player-top { display: flex; align-items: center; gap: 12px; }
-		.play-button { width: 36px; height: 36px; flex: 0 0 auto; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--green); color: var(--ink); cursor: pointer; }
-		.play-button svg { width: 14px; height: 14px; fill: currentColor; }
-		.track-info { min-width: 0; flex: 1; }
-		.track-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
-		.track-caption { margin-top: 4px; color: #aaa99f; font-size: 10px; }
-		.track-time { color: #b5b4aa; font-size: 10px; font-variant-numeric: tabular-nums; }
-		.progress { width: 100%; height: 3px; margin: 11px 0 0; display: block; accent-color: var(--green); cursor: pointer; }
-		.player audio { display: none; }
-		.footer { padding: 21px 7% 96px; display: flex; justify-content: space-between; color: var(--muted); font-size: 10px; }
-
-		@media (min-width: 1441px) { .hero-inner { min-height: 720px; } }
-		@media (max-width: 700px) {
-			.hero { min-height: 760px; min-height: 100svh; }
-			.hero-video { object-position: 58% center; }
-			.hero-shade { background: linear-gradient(90deg, rgba(13,17,15,.68), rgba(13,17,15,.2)), linear-gradient(0deg, rgba(13,17,15,.8), transparent 58%); }
-			.nav { padding: 19px 6%; }
-			.nav-links { gap: 15px; font-size: 11px; }
-			.nav-links a:nth-child(2) { display: none; }
-			.nav-note { display: none; }
-			.hero-inner { min-height: calc(100svh - 70px); justify-content: center; padding: 70px 8% 82px; }
-			h1 { font-size: clamp(75px, 20vw, 112px); }
-			.hero-subtitle { max-width: 300px; }
-			.hero-bottom { align-items: start; flex-direction: column; margin-top: 38px; gap: 21px; }
-			.video-label { right: 5%; bottom: 25px; }
-			.discover { padding: 68px 7% 76px; }
-			.discover-head { align-items: start; flex-direction: column; margin-bottom: 30px; }
-			.planner { grid-template-columns: 1fr; gap: 17px; }
-			.moods { justify-content: start; }
-			.route-result { grid-column: 1; }
-			.places { grid-template-columns: 1fr; gap: 30px; margin-top: 38px; }
-			.place h3 { margin-top: 16px; }
-			.place p { min-height: 0; }
-			.closing-inner { align-items: start; flex-direction: column; }
-			.footer { padding-bottom: 106px; }
-		}
-		@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
-	</style>
+	<meta name="theme-color" content="#008b74">
+	<meta name="description" content="安逸成都，漫步熊猫家园、古街巷与三国遗迹，品尝地道川味美食。">
+	<title>安逸成都——成都文旅宣传</title>
+	<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-	<header class="hero" id="top">
-		<video class="hero-video" autoplay muted loop playsinline preload="metadata" aria-label="成都城市风光">
-			<source src="cd1.mp4" type="video/mp4">
-		</video>
-		<div class="hero-shade" aria-hidden="true"></div>
-		<nav class="nav" aria-label="主导航">
-			<a class="brand" href="#top"><span class="brand-mark">蓉</span><span>成都漫游</span></a>
-			<div class="nav-links"><a href="#discover">去哪里</a><a href="#mood-planner">灵感路线</a><span class="nav-note">城市慢一点，刚刚好。</span></div>
-		</nav>
-		<div class="hero-inner">
-			<div class="eyebrow">A CITY THAT KNOWS HOW TO SLOW DOWN</div>
-			<h1>成都</h1>
-			<p class="hero-subtitle">不赶时间，才算<br>真正到过这里。</p>
-			<div class="hero-bottom">
-				<p class="hero-intro">从清晨的一碗热气，到夜色里的一盏灯。<br>沿着自己的心情，去遇见这座城。</p>
-				<a class="explore-button" href="#discover">开始漫游 <span aria-hidden="true">↘</span></a>
+	<!-- 顶部导航：主轴水平分布，侧轴垂直居中 -->
+	<header class="site-header">
+		<nav class="nav container" aria-label="主导航">
+			<a class="brand" href="#home" aria-label="安逸成都首页">
+				<span class="brand-mark" aria-hidden="true">蓉</span>
+				<span>安逸成都<small>CHENGDU, AT EASE</small></span>
+			</a>
+			<div class="nav-links">
+				<a href="#attractions">人文景点</a>
+				<a href="#food">川味美食</a>
+				<a href="#city">慢享成都</a>
 			</div>
-		</div>
-		<div class="video-label">城市影像 · 成都</div>
+		</nav>
 	</header>
 
-	<div class="ticker" aria-hidden="true"><div class="ticker-track"><span>一盏盖碗茶</span>✳<span>一段老街巷</span>✳<span>一场慢生活</span>✳<span>成都，慢慢来</span>✳<span>一盏盖碗茶</span>✳<span>一段老街巷</span>✳<span>一场慢生活</span>✳<span>成都，慢慢来</span>✳</div></div>
-
 	<main>
-		<section class="discover" id="discover">
-			<div class="discover-head">
-				<div><div class="section-kicker">FIND YOUR OWN CHENGDU</div><h2>今天，想怎么逛？</h2></div>
-				<p class="section-note">选一种心情，给你一条不绕路的城市灵感。没有标准答案，只有刚刚好的节奏。</p>
+		<!-- 首屏Banner：文字盒子使用Flex实现水平、垂直居中 -->
+		<section class="hero" id="home" aria-labelledby="hero-title">
+			<video class="hero-video" autoplay muted loop playsinline preload="metadata" aria-label="成都城市风光视频">
+				<source src="cd1.mp4" type="video/mp4">
+				您的浏览器不支持视频播放。
+			</video>
+			<div class="hero-shade" aria-hidden="true"></div>
+			<div class="hero-content">
+				<p class="hero-kicker">LAND OF ABUNDANCE · 天府之国</p>
+				<h1 id="hero-title">安逸成都</h1>
+				<p class="hero-copy">在熊猫故乡，遇见悠闲日常<br>逛古巷、品川味，感受一座城的温柔</p>
+				<a class="button button-light" href="#attractions">开启成都之旅 <span aria-hidden="true">→</span></a>
 			</div>
+			<span class="hero-caption">四川 · 成都</span>
+		</section>
 
-			<div class="planner" id="mood-planner">
-				<div class="planner-label">告诉我你的心情<small>AI 灵感路线 · 即时推荐</small></div>
-				<div class="moods" role="group" aria-label="选择漫游心情">
-					<button class="mood active" type="button" data-mood="slow" aria-pressed="true">慢慢喝茶</button>
-					<button class="mood" type="button" data-mood="food" aria-pressed="false">寻味成都</button>
-					<button class="mood" type="button" data-mood="culture" aria-pressed="false">逛逛老街</button>
-					<button class="mood" type="button" data-mood="night" aria-pressed="false">看看夜色</button>
+		<!-- 景点推荐：卡片容器使用Flex换行，窗口变窄时自动折行 -->
+		<section class="section attractions" id="attractions">
+			<div class="container">
+				<div class="section-heading">
+					<p class="eyebrow">A CITY WITH STORIES</p>
+					<h2>逛一逛，成都的千面风景</h2>
+					<p class="section-intro">从憨态可掬的熊猫，到沉淀千年的古街与三国故事。</p>
 				</div>
-				<div class="route-result" aria-live="polite"><strong>为你排好：</strong><span id="route-text">人民公园喝盖碗茶 → 宽窄巷子散步 → 奎星楼街吃晚饭</span></div>
-			</div>
-
-			<div class="places" aria-label="成都漫游推荐地点">
-				<article class="place">
-					<div class="place-top"><span>01 / 慢生活</span><span>约 2 小时</span></div>
-					<h3>人民公园</h3>
-					<p>找一把竹椅坐下，让盖碗茶把时间泡得松一点。</p>
-					<div class="place-meta"><span>青羊区 · 公园路</span><span>适合发呆 ↗</span></div>
-				</article>
-				<article class="place">
-					<div class="place-top"><span>02 / 老成都</span><span>约 1.5 小时</span></div>
-					<h3>宽窄巷子</h3>
-					<p>青砖、院墙和老成都的日常，在巷子深处慢慢展开。</p>
-					<div class="place-meta"><span>青羊区 · 长顺街</span><span>适合散步 ↗</span></div>
-				</article>
-				<article class="place">
-					<div class="place-top"><span>03 / 巷子味道</span><span>约 1 小时</span></div>
-					<h3>奎星楼街</h3>
-					<p>傍晚沿街走走，挑一家冒着香气的小店收尾今天。</p>
-					<div class="place-meta"><span>青羊区 · 奎星楼街</span><span>适合觅食 ↗</span></div>
-				</article>
+				<div class="card-list">
+					<article class="place-card">
+						<img src="https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?auto=format&amp;fit=crop&amp;w=720&amp;h=480&amp;q=80" alt="竹林中的大熊猫" loading="lazy">
+						<div class="card-copy">
+							<span class="card-tag">自然奇遇</span>
+							<h3>天府熊猫</h3>
+							<p>去熊猫基地看圆滚滚的国宝，在竹林间邂逅成都最可爱的模样。</p>
+							<a href="#city" aria-label="了解天府熊猫">探索熊猫家园 <span aria-hidden="true">↗</span></a>
+						</div>
+					</article>
+					<article class="place-card">
+						<img src="https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&amp;fit=crop&amp;w=720&amp;h=480&amp;q=80" alt="中国传统街巷风貌" loading="lazy">
+						<div class="card-copy">
+							<span class="card-tag">老城漫步</span>
+							<h3>宽窄巷子</h3>
+							<p>青砖黛瓦、院落深深，沿着宽巷子与窄巷子，慢慢读懂老成都。</p>
+							<a href="#city" aria-label="了解宽窄巷子">漫步古街巷 <span aria-hidden="true">↗</span></a>
+						</div>
+					</article>
+					<article class="place-card">
+						<img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&amp;fit=crop&amp;w=720&amp;h=480&amp;q=80" alt="古街建筑与红灯笼" loading="lazy">
+						<div class="card-copy">
+							<span class="card-tag">烟火古街</span>
+							<h3>锦里</h3>
+							<p>红灯笼映着青石板，逛一逛川西老街，尝一口热闹的市井滋味。</p>
+							<a href="#city" aria-label="了解锦里">走进锦里 <span aria-hidden="true">↗</span></a>
+						</div>
+					</article>
+					<article class="place-card">
+						<img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&amp;fit=crop&amp;w=720&amp;h=480&amp;q=80" alt="古柏掩映的中式园林" loading="lazy">
+						<div class="card-copy">
+							<span class="card-tag">三国寻踪</span>
+							<h3>武侯祠</h3>
+							<p>穿过古柏掩映的红墙，走近三国历史，感受忠义与风雅的回响。</p>
+							<a href="#city" aria-label="了解武侯祠">探访三国遗迹 <span aria-hidden="true">↗</span></a>
+						</div>
+					</article>
+				</div>
 			</div>
 		</section>
 
-		<section class="closing">
-			<div class="closing-inner">
-				<div class="closing-title">别急，成都的好，<br><span>要留一点时间。</span></div>
-				<p class="closing-side">戴上耳机，听一首老歌。<br>下一站，就交给今天的心情。</p>
+		<!-- 美食推荐：与景点共用Flex卡片样式 -->
+		<section class="section food" id="food">
+			<div class="container">
+				<div class="section-heading">
+					<p class="eyebrow">A TASTE OF SICHUAN</p>
+					<h2>巴适得板，成都好味道</h2>
+					<p class="section-intro">热辣鲜香，麻而不燥；一口地道川味，开启成都味蕾之旅。</p>
+				</div>
+				<div class="card-list">
+					<article class="food-card">
+						<img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&amp;fit=crop&amp;w=720&amp;h=480&amp;q=80" alt="热气腾腾的川味美食" loading="lazy">
+						<div class="card-copy">
+							<span class="card-tag">热辣过瘾</span>
+							<h3>成都火锅</h3>
+							<p>红汤翻滚，毛肚鸭肠涮得爽脆，围炉而坐就是成都的热情。</p>
+						</div>
+					</article>
+					<article class="food-card">
+						<img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&amp;fit=crop&amp;w=720&amp;h=480&amp;q=80" alt="一碗热腾腾的面食" loading="lazy">
+						<div class="card-copy">
+							<span class="card-tag">地道小吃</span>
+							<h3>担担面</h3>
+							<p>面条裹着红油与肉臊，咸鲜微辣，一碗下肚回味悠长。</p>
+						</div>
+					</article>
+					<article class="food-card">
+						<img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&amp;fit=crop&amp;w=720&amp;h=480&amp;q=80" alt="热闹的街头风味小吃" loading="lazy">
+						<div class="card-copy">
+							<span class="card-tag">街头风味</span>
+							<h3>街巷小吃</h3>
+							<p>钟水饺、龙抄手、糖油果子，沿街寻味，每一口都是老成都。</p>
+						</div>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<!-- 城市寄语 -->
+		<section class="city-note" id="city">
+			<div class="city-note-inner">
+				<p class="eyebrow">TAKE YOUR TIME</p>
+				<h2>慢一点，才更像成都。</h2>
+				<p>喝一盏茶，走一段巷，和这座城的好时光不期而遇。</p>
+				<div class="music-player">
+					<span class="music-icon" aria-hidden="true">♫</span>
+					<div class="music-info">
+						<strong>成都漫游 · 背景音乐</strong>
+						<span>蔡琴《明月几时有》</span>
+						<audio controls preload="metadata" aria-label="播放蔡琴演唱的明月几时有">
+							<source src="蔡琴明月几时有.mp3" type="audio/mpeg">
+							您的浏览器不支持音频播放。
+						</audio>
+					</div>
+				</div>
+				<a class="button button-green" href="#home">再逛一程 <span aria-hidden="true">↑</span></a>
 			</div>
 		</section>
 	</main>
 
-	<aside class="player" aria-label="成都漫游音乐播放器">
-		<audio id="audio" preload="metadata" src="蔡琴明月几时有.mp3"></audio>
-		<div class="player-top">
-			<button class="play-button" id="play-button" type="button" aria-label="播放音乐" title="播放音乐">
-				<svg id="play-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5a.7.7 0 0 1 1.06-.6l8 5a.7.7 0 0 1 0 1.2l-8 5A.7.7 0 0 1 4 12.5z"/></svg>
-			</button>
-			<div class="track-info"><div class="track-title">蔡琴 · 明月几时有</div><div class="track-caption" id="track-caption">成都漫游 · 背景音乐</div></div>
-			<span class="track-time" id="track-time">0:00</span>
+	<!-- 页脚：Flex三栏均分空间，窄屏时改为纵向排列 -->
+	<footer class="site-footer">
+		<div class="footer-inner container">
+			<section class="footer-column">
+				<h2>城市地址</h2>
+				<p>四川省成都市<br>天府之国 · 安逸之都</p>
+			</section>
+			<section class="footer-column">
+				<h2>旅行咨询</h2>
+				<p>文旅服务热线<br>028-12345</p>
+			</section>
+			<section class="footer-column">
+				<h2>关注我们</h2>
+				<p>成都文旅 · 官方公众号<br>发现更多蓉城灵感</p>
+			</section>
 		</div>
-		<input class="progress" id="progress" type="range" min="0" max="100" value="0" aria-label="音乐播放进度">
-	</aside>
-
-	<footer class="footer"><span>成都漫游 · 慢慢走，自有答案。</span><span id="local-time">蓉城时间</span></footer>
-
-	<script>
-		const audio = document.querySelector('#audio');
-		const playButton = document.querySelector('#play-button');
-		const playIcon = document.querySelector('#play-icon');
-		const trackCaption = document.querySelector('#track-caption');
-		const trackTime = document.querySelector('#track-time');
-		const progress = document.querySelector('#progress');
-		const routeText = document.querySelector('#route-text');
-		const routes = {
-			slow: '人民公园喝盖碗茶 → 宽窄巷子散步 → 奎星楼街吃晚饭',
-			food: '玉林路找家小馆 → 奎星楼街寻味 → 夜里来碗热乎的',
-			culture: '宽窄巷子慢逛 → 人民公园看老成都 → 文殊院听钟声',
-			night: '九眼桥看晚霞 → 合江亭沿河走走 → 兰桂坊感受夜色'
-		};
-
-		function formatTime(seconds) {
-			if (!Number.isFinite(seconds)) return '0:00';
-			const minutes = Math.floor(seconds / 60);
-			return `${minutes}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
-		}
-
-		playButton.addEventListener('click', async () => {
-			if (audio.paused) {
-				try {
-					await audio.play();
-				} catch {
-					trackCaption.textContent = '无法播放，请确认 MP3 文件可用';
-				}
-			} else {
-				audio.pause();
-			}
-		});
-
-		audio.addEventListener('play', () => {
-			playIcon.innerHTML = '<path d="M3 2.5h3.5v11H3zm6.5 0H13v11H9.5z"/>';
-			playButton.setAttribute('aria-label', '暂停音乐');
-			playButton.title = '暂停音乐';
-			trackCaption.textContent = '正在播放 · 成都漫游';
-		});
-		audio.addEventListener('pause', () => {
-			playIcon.innerHTML = '<path d="M4 2.5a.7.7 0 0 1 1.06-.6l8 5a.7.7 0 0 1 0 1.2l-8 5A.7.7 0 0 1 4 12.5z"/>';
-			playButton.setAttribute('aria-label', '播放音乐');
-			playButton.title = '播放音乐';
-			if (audio.currentTime > 0) trackCaption.textContent = '成都漫游 · 背景音乐';
-		});
-		audio.addEventListener('loadedmetadata', () => { progress.max = String(audio.duration || 100); });
-		audio.addEventListener('timeupdate', () => {
-			progress.value = String(audio.currentTime);
-			trackTime.textContent = `${formatTime(audio.currentTime)} / ${formatTime(audio.duration)}`;
-		});
-		audio.addEventListener('error', () => { trackCaption.textContent = '音频暂不可用，请检查同目录 MP3 文件'; });
-		progress.addEventListener('input', () => {
-			if (Number.isFinite(audio.duration)) audio.currentTime = Number(progress.value);
-		});
-
-		document.querySelectorAll('.mood').forEach(button => {
-			button.addEventListener('click', () => {
-				document.querySelectorAll('.mood').forEach(item => {
-					const selected = item === button;
-					item.classList.toggle('active', selected);
-					item.setAttribute('aria-pressed', String(selected));
-				});
-				routeText.textContent = routes[button.dataset.mood];
-			});
-		});
-
-		const localTime = document.querySelector('#local-time');
-		const updateClock = () => {
-			localTime.textContent = new Intl.DateTimeFormat('zh-CN', {
-				timeZone: 'Asia/Shanghai', hour: '2-digit', minute: '2-digit', hour12: false
-			}).format(new Date()) + ' · 成都';
-		};
-		updateClock();
-		setInterval(updateClock, 60000);
-	</script>
+		<p class="copyright">© 安逸成都 · 成都文旅宣传</p>
+	</footer>
 </body>
 </html>
